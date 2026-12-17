@@ -11,6 +11,7 @@ async function fenchDataJson() {
     for (let i = 0; i < data.results.length; i++) {
         await fetchPokemonDetails(data.results[i].url);
     }
+    renderPokemon();
 }
 
 async function fetchPokemonDetails(url) {
@@ -19,3 +20,20 @@ async function fetchPokemonDetails(url) {
     allPokemon.push(data);
 }
 console.log(allPokemon);
+
+function renderPokemon() {
+    let content = document.getElementById('content');
+    content.innerHTML = `<ul id="pokemon-list" ></ul>`
+    for (let i = 0; i < allPokemon.length; i++) {
+        let list = document.getElementById('pokemon-list')
+        list.innerHTML += getPokemonTemplate(allPokemon[i]);
+    }
+}
+
+function getPokemonTemplate(pokemon) {
+    return `
+        <li>
+            <button data-id="card">${pokemon.name}</button>
+        </li>
+    `
+}
