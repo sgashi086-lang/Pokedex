@@ -1,0 +1,36 @@
+header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header > :nth-child(1) {
+    margin-right: auto;
+}
+
+ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+ul li {
+    list-style: none;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+ul li button div {
+    display: flex;
+    gap: 5px;
+}
+
+.load-more-button {
+    width: fit-content;
+    align-self: center;
+}

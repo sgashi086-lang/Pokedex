@@ -1,0 +1,13 @@
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.headerLimitation {
+    padding: var(--header-padding);
+}
+
+.contentLimitation {
+    padding: var(--content-padding);
+}
