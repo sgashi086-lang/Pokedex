@@ -19,9 +19,9 @@ async function fetchPokemonDetails(url) {
     let data = await response.json();
     allPokemon.push(data);
 }
-console.log(allPokemon);
 
 function renderPokemon() {
+    console.log(allPokemon);
     let content = document.getElementById('content');
     content.innerHTML = `<ul id="pokemon-list" ></ul>`
     for (let i = 0; i < allPokemon.length; i++) {
@@ -33,7 +33,19 @@ function renderPokemon() {
 function getPokemonTemplate(pokemon) {
     return `
         <li>
-            <button data-id="card">${pokemon.name}</button>
+            <button aria-label="${pokemon.name}" data-id="card">
+            ${pokemon.name}
+            <img src="${pokemon.sprites.front_default}" alt="${pokemon.name}">
+            ${getTypes(pokemon.types)}
+            </button>
         </li>
     `
+}
+
+function getTypes(types) {
+    let html = '';
+    for (let i = 0; i < types.length; i++) {
+        html += `<span>${types[i].type.name}</span>`
+    }
+    return html;
 }
