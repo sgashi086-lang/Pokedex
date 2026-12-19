@@ -25,7 +25,13 @@ ul li {
     align-items: center;
 }
 
-ul li button div {
+.card > img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.card > div {
     display: flex;
     gap: 5px;
 }
@@ -34,3 +40,4 @@ ul li button div {
     width: fit-content;
     align-self: center;
 }
+
