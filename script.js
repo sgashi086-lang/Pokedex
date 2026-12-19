@@ -4,6 +4,7 @@ let currentOffset = 20
 
 function init() {
     fenchDataJson();
+    closeDialogByClickEvent();
 }
 
 async function fenchDataJson() {
