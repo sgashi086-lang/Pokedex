@@ -35,7 +35,8 @@ function renderPokemon() {
 function getTypes(types) {
     let html = '';
     for (let i = 0; i < types.length; i++) {
-        html += `<span>${types[i].type.name}</span>`
+        let id = types[i].type.url.split('/')[6];
+        html += `<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/sword-shield/${id}.png" alt="${types[i].type.name}">`
     }
     return html;
 }

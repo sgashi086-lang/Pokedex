@@ -50,3 +50,29 @@ function renderStats(pokemon) {
     }
     return html;
 }
+
+async function fetchEvoChain(pokemon) {
+    let speciesResponse = await fetch(pokemon.species.url) 
+    let speciesData = await speciesResponse.json();
+
+    let evoResponse = await fetch(speciesData.evolution_chain.url);
+    let evoData = await evoResponse.json();
+
+    console.log(evoData.chain);
+    return evoData.chain;
+}
+
+function renderEvoTemplate(chain) {
+    let html = '<div class="evo-container">';
+    let current = chain;
+    while (current) {
+        for (let i = 0; i < allPokemon.length; i++) {
+            if (allPokemon[i].name == current.species.name) {
+                html += getEvoTemplate(allPokemon[i]);
+            }        
+        }
+        current = current.evolves_to[0];
+    }
+    html += '</div>';
+    return html;
+}

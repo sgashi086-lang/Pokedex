@@ -40,3 +40,12 @@ function getStatsTemplate(stat) {
         <p>${stat.stat.name}: ${stat.base_stat}</p>
     `
 }
+
+function getEvoTemplate(pokemon) {
+    return `
+        <div class="evo-box">
+            <p>${pokemon.name}</p>
+            <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}">
+        </div>
+    `;
+}

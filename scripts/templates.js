@@ -4,7 +4,7 @@ function getPokemonTemplate(pokemon, i) {
             <button class="card" aria-label="${pokemon.name}" data-id="card" onclick="openDialog(${i})">
                 ${pokemon.name}
                 <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}">
-                <div>${getTypes(pokemon.types)}</div>
+                <div class="card-types">${getTypes(pokemon.types)}</div>
             </button>
         </li>
     `

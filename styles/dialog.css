@@ -73,6 +73,48 @@ dialog {
     color: white;
 }
 
+.evo-container {
+    margin-top: 5%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.evo-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.evo-box p {
+    font-size: 18px;
+}
+
+.evo-box img, .evo-box p {
+    transition: all 0.3s ease;
+}
+
+.evo-box:hover img {
+    scale: 1.5;
+}
+
+.evo-container:has(.evo-box:hover) .evo-box:not(:hover) {
+    opacity: 0.5;
+}
+
+.evo-box:hover p {
+    font-size: 16px;
+    color: rgba(0, 0, 0, 0.432);
+}
+
+.evo-box img {
+    width: 80px;
+}
+
 .dialog-footer {
     position: absolute;
     bottom: 10px;
