@@ -2,28 +2,46 @@
 function getDialogTemplate(pokemon) {
     return `
         <div class="dialog-container" id="dialog-container">
-            <div class="dialog-header">
-                <h2>${pokemon.name}</h2>
-                <span>${pokemon.stats[0].base_stat} ${pokemon.stats[0].stat.name}</span>
-            </div>
+            ${getDialogHeaderTemplate(pokemon)}
             <div class="dialog-img">
                 <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}">
             </div>
-            <div class="dialog-main">
-                <div class="main-control">
-                    <button onclick="mainContentControll('main')">main</button>
-                    <button onclick="mainContentControll('stats')">stats</button>
-                    <button onclick="mainContentControll('evo')">evo chain</button>
-                </div>
-                <div class="main-content" id="main-content">
-                    ${getMainTemplate(pokemon)}
-                </div>
+            ${getDialogMainTemplate(pokemon)}
+            ${getDialogFooterTemplate(pokemon)}
+        </div>
+    `;
+}
+
+function getDialogHeaderTemplate(pokemon) {
+    return `
+        <div class="dialog-header">
+            <h2>${pokemon.name}</h2>
+            <span>${pokemon.stats[0].base_stat} ${pokemon.stats[0].stat.name}</span>
+        </div>
+    `
+}
+
+function getDialogMainTemplate(pokemon) {
+    return `
+        <div class="dialog-main">
+            <div class="main-control">
+                <button onclick="mainContentControll('main')">main</button>
+                <button onclick="mainContentControll('stats')">stats</button>
+                <button onclick="mainContentControll('evo')">evo chain</button>
             </div>
+            <div class="main-content" id="main-content">
+                ${getMainTemplate(pokemon)}
+            </div>
+        </div>
+    `
+}
+
+function getDialogFooterTemplate() {
+        return `
             <div class="dialog-footer">
                 <button onclick="closeDialog()">X</button>
             </div>
-        </div>
-    `;
+        `
 }
 
 function getMainTemplate(pokemon) {
@@ -41,6 +59,14 @@ function getStatsTemplate(stat) {
     `
 }
 
+function getLoadingEvoTemplate() {
+    return '<p>Loading evolution...</p>'
+}
+
+function getEvoContainerTemplate() {
+    return '<div class="evo-container">'
+}
+
 function getEvoTemplate(pokemon) {
     return `
         <div class="evo-box">
@@ -48,4 +74,8 @@ function getEvoTemplate(pokemon) {
             <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}">
         </div>
     `;
+}
+
+function getCloseDivTemplate() {
+    return '</div>'
 }

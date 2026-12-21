@@ -5,6 +5,12 @@ let currentOffset = 20
 function init() {
     fenchDataJson();
     closeDialogByClickEvent();
+    renderHeader();
+}
+
+function renderHeader() {
+    let header = document.getElementById('site-header');
+    header.innerHTML += getHeaderTemplate();
 }
 
 async function fenchDataJson() {
@@ -25,7 +31,7 @@ async function fetchPokemonDetails(url) {
 
 function renderPokemon() {
     let content = document.getElementById('content');
-    content.innerHTML = `<ul id="pokemon-list" ></ul>`
+    content.innerHTML = getListTemplate();
     for (let i = 0; i < allPokemon.length; i++) {
         let list = document.getElementById('pokemon-list')
         list.innerHTML += getPokemonTemplate(allPokemon[i], i);

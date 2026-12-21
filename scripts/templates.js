@@ -9,3 +9,18 @@ function getPokemonTemplate(pokemon, i) {
         </li>
     `
 }
+
+function getListTemplate() {
+    return `
+        <ul id="pokemon-list" ></ul>
+        <button class="load-more-button" data-id="load-more-button" onclick="loadMorePokemon()">Load more</button>
+    `
+}
+
+function getHeaderTemplate() {
+    return `
+        <h1>Pokedex</h1>
+        <input type="text" data-id="search-input" placeholder="Search Pokemon">
+        <button data-id="search-button">Search</button>
+    `
+}

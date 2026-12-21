@@ -3,16 +3,6 @@
     box-sizing: border-box;
 }
 
-body {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.headerLimitation {
-    padding: var(--header-padding);
-}
-
-.contentLimitation {
-    padding: var(--content-padding);
+button {
+    cursor: pointer;
 }

@@ -28,7 +28,7 @@ async function mainContentControll(tab) {
     } else if (tab == 'stats') {
         content.innerHTML = renderStats(POKEMON);
     } else if (tab == 'evo') {
-        content.innerHTML = '<p>Loading evolution...</p>';
+        content.innerHTML = getLoadingEvoTemplate();
         let chain = await fetchEvoChain(POKEMON);
         content.innerHTML = renderEvoTemplate(chain);
     };
@@ -63,7 +63,7 @@ async function fetchEvoChain(pokemon) {
 }
 
 function renderEvoTemplate(chain) {
-    let html = '<div class="evo-container">';
+    let html = getEvoContainerTemplate();
     let current = chain;
     while (current) {
         for (let i = 0; i < allPokemon.length; i++) {
@@ -73,6 +73,6 @@ function renderEvoTemplate(chain) {
         }
         current = current.evolves_to[0];
     }
-    html += '</div>';
+    html += getCloseDivTemplate();
     return html;
 }

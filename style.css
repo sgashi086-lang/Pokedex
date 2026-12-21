@@ -1,11 +1,31 @@
 header {
+    padding: var(--header-padding);
     display: flex;
     align-items: center;
     gap: 10px;
+    background-color: red;
 }
 
 header > :nth-child(1) {
     margin-right: auto;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    /* background-color: blue; */
+}
+
+main {
+    padding: var(--content-padding);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    /* background-color: brown; */
 }
 
 ul {
