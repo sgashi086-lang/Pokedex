@@ -1,3 +1,22 @@
+function getHeaderTemplate() {
+    return `
+        <h1>Pokedex</h1>
+        <div class="search-wrapper">
+            <div>
+                <input type="text" id="search-input" data-id="search-input" placeholder="Search Pokemon" oninput="searchPokemon()">
+                <button aria-label="Search Pokemon" data-id="search-button" onclick="searchPokemon()">Search</button>
+            </div>
+            <span id="search-hint"></span>
+        </div>
+    `
+}
+
+function getNotFoundTemplate() {
+    return `
+        <p data-id="not-found">No match found.</p>
+    `    
+}
+
 function getPokemonTemplate(pokemon, i) {
     return `
         <li>
@@ -17,10 +36,8 @@ function getListTemplate() {
     `
 }
 
-function getHeaderTemplate() {
+function getTypesImgTemplate(id, typeName) {
     return `
-        <h1>Pokedex</h1>
-        <input type="text" data-id="search-input" placeholder="Search Pokemon">
-        <button data-id="search-button">Search</button>
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/sword-shield/${id}.png" alt="${typeName}">
     `
 }

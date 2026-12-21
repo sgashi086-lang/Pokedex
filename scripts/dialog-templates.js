@@ -25,9 +25,9 @@ function getDialogMainTemplate(pokemon) {
     return `
         <div class="dialog-main">
             <div class="main-control">
-                <button onclick="mainContentControll('main')">main</button>
-                <button onclick="mainContentControll('stats')">stats</button>
-                <button onclick="mainContentControll('evo')">evo chain</button>
+                <button onclick="mainContentControl('main')">main</button>
+                <button onclick="mainContentControl('stats')">stats</button>
+                <button onclick="mainContentControl('evo')">evo chain</button>
             </div>
             <div class="main-content" id="main-content">
                 ${getMainTemplate(pokemon)}
@@ -37,11 +37,11 @@ function getDialogMainTemplate(pokemon) {
 }
 
 function getDialogFooterTemplate() {
-        return `
-            <div class="dialog-footer">
-                <button onclick="closeDialog()">X</button>
-            </div>
-        `
+    return `
+        <div class="dialog-footer">
+            <button onclick="closeDialog()">X</button>
+        </div>
+    `
 }
 
 function getMainTemplate(pokemon) {

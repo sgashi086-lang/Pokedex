@@ -19,7 +19,7 @@ function closeDialogByClickEvent() {
     });
 }
 
-async function mainContentControll(tab) {
+async function mainContentControl(tab) {
     const POKEMON = allPokemon[currentPokemon];
     let content = document.getElementById('main-content');
 
@@ -38,7 +38,6 @@ function getAbilities(abilities) {
     let html = '';
     for (let i = 0; i < abilities.length; i++) {
         html += `${(i > 0 ? ', ' : '') + abilities[i].ability.name}`;
-
     }
     return html;
 }
@@ -55,16 +54,12 @@ async function fetchEvoChain(pokemon) {
     if (evoCache[pokemon.name]) {
         return evoCache[pokemon.name];
     }
-
     let speciesResponse = await fetch(pokemon.species.url)
     let speciesData = await speciesResponse.json();
-    
     let evoResponse = await fetch(speciesData.evolution_chain.url);
     let evoData = await evoResponse.json();
-
     evoCache[pokemon.name] = evoData.chain;
     console.log("Aktueller Evo Cache:", evoCache);
-    
     return evoData.chain;
 }
 

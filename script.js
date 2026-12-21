@@ -14,6 +14,34 @@ function renderHeader() {
     header.innerHTML += getHeaderTemplate();
 }
 
+function searchPokemon() {
+    let input = document.getElementById('search-input');
+    let search = input.value.trim().toLowerCase();
+    let hint = document.getElementById('search-hint');
+    hint.innerHTML = '';
+    if (search.length > 0 && search.length < 3) {
+        hint.innerHTML = 'At least 3 letters!';
+        renderPokemon();
+        return;
+    }
+    if (search.length === 0) return renderPokemon();
+    let filtered = allPokemon.filter(pokemon => pokemon.name.includes(search));
+    renderSearchResults(filtered);
+}
+
+function renderSearchResults(filtered) {
+    let content = document.getElementById('content');
+    if (filtered.length === 0) {
+        content.innerHTML = getNotFoundTemplate();
+    } else {
+        content.innerHTML = getListTemplate();
+        for (let i = 0; i < filtered.length; i++) {
+            let list = document.getElementById('pokemon-list')
+            list.innerHTML += getPokemonTemplate(filtered[i], allPokemon.indexOf(filtered[i]));
+        }
+    }
+}
+
 async function fetchDataJson() {
     let response = await fetch("https://pokeapi.co/api/v2/pokemon?limit=20&offset=0")
     let data = await response.json();
@@ -43,7 +71,7 @@ function getTypes(types) {
     let html = '';
     for (let i = 0; i < types.length; i++) {
         let id = types[i].type.url.split('/')[6];
-        html += `<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/sword-shield/${id}.png" alt="${types[i].type.name}">`
+        html += getTypesImgTemplate(id, types[i].type.name);
     }
     return html;
 }
@@ -56,5 +84,4 @@ async function loadMorePokemon() {
     }
     renderPokemon();
     currentOffset += 20;
-    
 }
