@@ -1,9 +1,10 @@
 let allPokemon = [];
+let evoCache = {};
 let currentPokemon = ""
 let currentOffset = 20
 
 function init() {
-    fenchDataJson();
+    fetchDataJson();
     closeDialogByClickEvent();
     renderHeader();
 }
@@ -13,7 +14,7 @@ function renderHeader() {
     header.innerHTML += getHeaderTemplate();
 }
 
-async function fenchDataJson() {
+async function fetchDataJson() {
     let response = await fetch("https://pokeapi.co/api/v2/pokemon?limit=20&offset=0")
     let data = await response.json();
     for (let i = 0; i < data.results.length; i++) {

@@ -37,8 +37,8 @@ async function mainContentControll(tab) {
 function getAbilities(abilities) {
     let html = '';
     for (let i = 0; i < abilities.length; i++) {
-        html += `${(i > 0 ? ', ' : '') + abilities[i] .ability.name}`;
-        
+        html += `${(i > 0 ? ', ' : '') + abilities[i].ability.name}`;
+
     }
     return html;
 }
@@ -52,13 +52,19 @@ function renderStats(pokemon) {
 }
 
 async function fetchEvoChain(pokemon) {
-    let speciesResponse = await fetch(pokemon.species.url) 
-    let speciesData = await speciesResponse.json();
+    if (evoCache[pokemon.name]) {
+        return evoCache[pokemon.name];
+    }
 
+    let speciesResponse = await fetch(pokemon.species.url)
+    let speciesData = await speciesResponse.json();
+    
     let evoResponse = await fetch(speciesData.evolution_chain.url);
     let evoData = await evoResponse.json();
 
-    console.log(evoData.chain);
+    evoCache[pokemon.name] = evoData.chain;
+    console.log("Aktueller Evo Cache:", evoCache);
+    
     return evoData.chain;
 }
 
@@ -69,7 +75,7 @@ function renderEvoTemplate(chain) {
         for (let i = 0; i < allPokemon.length; i++) {
             if (allPokemon[i].name == current.species.name) {
                 html += getEvoTemplate(allPokemon[i]);
-            }        
+            }
         }
         current = current.evolves_to[0];
     }
