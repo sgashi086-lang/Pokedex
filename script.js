@@ -1,6 +1,7 @@
 let allPokemon = [];
-let evoCache = {};
 let currentPokemon = ""
+let evoCache = {};
+let speciesCache = {};
 let currentOffset = 20
 
 function init() {

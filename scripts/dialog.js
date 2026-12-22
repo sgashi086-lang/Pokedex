@@ -29,7 +29,7 @@ async function mainContentControl(tab) {
     } else if (tab == 'evo') {
         content.innerHTML = getLoadingEvoTemplate();
         let chain = await fetchEvoChain(POKEMON);
-        content.innerHTML = renderEvoTemplate(chain);
+        content.innerHTML = renderEvoChain(chain);
     };
 }
 
@@ -50,19 +50,29 @@ function renderStats(pokemon) {
 }
 
 async function fetchEvoChain(pokemon) {
+    let speciesData = await fetchSpeciesData(pokemon);
+    let evoUrl = speciesData.evolution_chain.url;
     if (evoCache[pokemon.name]) {
-        return evoCache[pokemon.name];
+        return evoCache[evoUrl];
     }
-    let speciesResponse = await fetch(pokemon.species.url)
-    let speciesData = await speciesResponse.json();
     let evoResponse = await fetch(speciesData.evolution_chain.url);
     let evoData = await evoResponse.json();
-    evoCache[pokemon.name] = evoData.chain;
+    evoCache[evoUrl] = evoData.chain;
     console.log("Aktueller Evo Cache:", evoCache);
     return evoData.chain;
 }
 
-function renderEvoTemplate(chain) {
+async function fetchSpeciesData(pokemon) {
+    if (speciesCache[pokemon.name]) {
+        return speciesCache[pokemon.name];
+    }
+    let speciesResponse = await fetch(pokemon.species.url)
+    let speciesData = await speciesResponse.json();
+    speciesCache[pokemon.name] = speciesData;
+    return speciesData;
+}
+
+function renderEvoChain(chain) {
     let html = getEvoContainerTemplate();
     let current = chain;
     while (current) {
