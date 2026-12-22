@@ -16,7 +16,9 @@ header > :nth-child(1) {
 }
 
 .search-wrapper span {
+    margin-left: 15px;
     font-size: 16px;
+    color: red;
     letter-spacing: 1.1px;
 }
 

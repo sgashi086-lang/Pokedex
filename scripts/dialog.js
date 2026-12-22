@@ -22,7 +22,6 @@ function closeDialogByClickEvent() {
 async function mainContentControl(tab) {
     const POKEMON = allPokemon[currentPokemon];
     let content = document.getElementById('main-content');
-
     if (tab == 'main') {
         content.innerHTML = getMainTemplate(POKEMON);
     } else if (tab == 'stats') {

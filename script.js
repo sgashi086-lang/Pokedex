@@ -18,14 +18,22 @@ function renderHeader() {
 function searchPokemon() {
     let input = document.getElementById('search-input');
     let search = input.value.trim().toLowerCase();
-    let hint = document.getElementById('search-hint');
-    hint.innerHTML = '';
+    renderSearchHint('');
     if (search.length > 0 && search.length < 3) {
-        hint.innerHTML = 'At least 3 letters!';
+        renderSearchHint('At least 3 letters!');
         renderPokemon();
         return;
     }
     if (search.length === 0) return renderPokemon();
+    renderFiltered(search);
+}
+
+function renderSearchHint(text) {
+    let hint = document.getElementById('search-hint');
+    hint.innerHTML = text;
+}
+
+function renderFiltered(search) {
     let filtered = allPokemon.filter(pokemon => pokemon.name.includes(search));
     renderSearchResults(filtered);
 }
@@ -82,14 +90,19 @@ async function loadMorePokemon() {
     button.disabled = true;
     let screen = document.getElementById('loading-screen');
     screen.classList.remove('d-none');
+    await fetchMorePokemon();
+    renderPokemon();
+    currentOffset += 20;
+    screen.classList.add('d-none');
+    document.getElementById('search-input').value = '';
+}
+
+async function fetchMorePokemon() {
     let response = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=20&offset=${currentOffset}`);
     let data = await response.json();
     for (let i = 0; i < data.results.length; i++) {
         await fetchPokemonDetails(data.results[i].url);
     }
-    renderPokemon();
-    currentOffset += 20;
-    screen.classList.add('d-none');
 }
 
 function renderLoadingScreen() {

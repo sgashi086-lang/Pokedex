@@ -60,7 +60,9 @@ function getStatsTemplate(stat) {
 }
 
 function getLoadingEvoTemplate() {
-    return '<p>Loading evolution...</p>'
+    return `
+        <p>Loading evolution...</p>
+    `
 }
 
 function getEvoContainerTemplate() {
