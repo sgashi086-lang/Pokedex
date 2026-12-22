@@ -9,6 +9,7 @@ function init() {
     closeDialogByClickEvent();
     renderHeader();
     renderLoadingScreen();
+    renderFooter();
 }
 
 function renderHeader() {
@@ -109,4 +110,9 @@ async function fetchMorePokemon() {
 function renderLoadingScreen() {
     let loadingScreen = document.getElementById('loading-screen');
     loadingScreen.innerHTML += getLoadingScreenTemplate();
+}
+
+function renderFooter() {
+    let footer = document.getElementById('site-footer');
+    footer.innerHTML += getFooterTemplate();
 }

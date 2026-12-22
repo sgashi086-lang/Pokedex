@@ -1,12 +1,33 @@
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
 header {
+    width: 100%;
     padding: var(--header-padding);
     display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: 10px;
 }
 
-header > :nth-child(1) {
+header > :nth-child(2) {
     margin-right: auto;
+}
+
+header img, footer img {
+    width: 60px;
+}
+
+h1 {
+    font-size: 46px;
 }
 
 .search-wrapper {
@@ -22,16 +43,6 @@ header > :nth-child(1) {
     letter-spacing: 1.1px;
 }
 
-body {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-body:has(dialog[open]) {
-    overflow: hidden;
-}
-
 main {
     padding: var(--content-padding);
     display: flex;
@@ -42,6 +53,7 @@ main {
 }
 
 ul {
+    padding: 0;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -63,12 +75,22 @@ ul li {
     gap: 10px;
     border: none;
     border-radius: 16px;
+    
+}
+
+.card:hover {
+    box-shadow: 2px 4px 20px 0px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover > img {
+    scale: 1.2;
 }
 
 .card > img {
     width: 100%;
     height: 150px;
     object-fit: contain;
+    transition: scale 0.3s ease;
 }
 
 .card > div {
@@ -98,4 +120,32 @@ ul li {
 
 .d-none {
     display: none;
+}
+
+footer {
+    width: 100%;
+    padding: var(--header-padding);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+}
+
+.footer-nav > ul {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.footer-nav > ul li a{
+    text-decoration: none;
+    color: black;
+}
+
+.copyright {
+    display: flex;
+    flex-direction: column;
 }

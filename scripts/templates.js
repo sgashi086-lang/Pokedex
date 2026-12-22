@@ -1,5 +1,8 @@
+// HEADER
+
 function getHeaderTemplate() {
     return `
+        <img src="./assets/icons/ball_transparent.png" alt="Pokeball Icon">
         <h1>Pokedex</h1>
         <div class="search-wrapper">
             <div>
@@ -11,17 +14,23 @@ function getHeaderTemplate() {
     `
 }
 
+// SEARCH
+
 function getNotFoundTemplate() {
     return `
         <p data-id="not-found">No match found.</p>
     `    
 }
 
+// LOADING SCREEN
+
 function getLoadingScreenTemplate() {
     return `
         <p>Loading Pokémon...</p>
     `
 }
+
+// POKEMON
 
 function getPokemonTemplate(pokemon, i) {
     return `
@@ -45,5 +54,35 @@ function getListTemplate() {
 function getTypesImgTemplate(id, typeName) {
     return `
         <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/sword-shield/${id}.png" alt="${typeName}">
+    `
+}
+
+// FOOTER
+
+function getFooterTemplate() {
+    return `
+        ${getFooterNavTemplate()}
+        <img src="./assets/icons/ball_transparent.png" alt="Pokeball Icon">
+        ${getCopyrightTemplate()}
+    `
+}
+
+function getFooterNavTemplate() {
+    return `
+        <nav class="footer-nav">
+            <ul>
+                <li><a href="./sites/imprint.html">Imprint</a></li>
+                <li><a href="./sites/cookies.html">Cookies</a></li>
+            </ul>
+        </nav>
+    `
+}
+
+function getCopyrightTemplate() {
+    return `
+        <div class="copyright">
+            <span>&copy; Pokedex</span>
+            <p>Sytrim Gashi</p>
+        </div>
     `
 }
