@@ -7,6 +7,7 @@ function init() {
     fetchDataJson();
     closeDialogByClickEvent();
     renderHeader();
+    renderLoadingScreen();
 }
 
 function renderHeader() {
@@ -77,6 +78,10 @@ function getTypes(types) {
 }
 
 async function loadMorePokemon() {
+    let button = document.getElementById('load-more-button');
+    button.disabled = true;
+    let screen = document.getElementById('loading-screen');
+    screen.classList.remove('d-none');
     let response = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=20&offset=${currentOffset}`);
     let data = await response.json();
     for (let i = 0; i < data.results.length; i++) {
@@ -84,4 +89,10 @@ async function loadMorePokemon() {
     }
     renderPokemon();
     currentOffset += 20;
+    screen.classList.add('d-none');
+}
+
+function renderLoadingScreen() {
+    let loadingScreen = document.getElementById('loading-screen');
+    loadingScreen.innerHTML += getLoadingScreenTemplate();
 }

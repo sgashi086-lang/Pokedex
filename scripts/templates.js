@@ -17,6 +17,12 @@ function getNotFoundTemplate() {
     `    
 }
 
+function getLoadingScreenTemplate() {
+    return `
+        <p>Loading Pokémon...</p>
+    `
+}
+
 function getPokemonTemplate(pokemon, i) {
     return `
         <li>
@@ -32,7 +38,7 @@ function getPokemonTemplate(pokemon, i) {
 function getListTemplate() {
     return `
         <ul id="pokemon-list" ></ul>
-        <button class="load-more-button" data-id="load-more-button" onclick="loadMorePokemon()">Load more</button>
+        <button class="load-more-button" id="load-more-button" data-id="load-more-button" onclick="loadMorePokemon()">Load more</button>
     `
 }
 
